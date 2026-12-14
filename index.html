@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Airport Lost &amp; Found</title>
+<style>
+:root{--navy:#12283a;--ink:#152e40;--yellow:#ffce45;--line:#c3cfd3;--paper:#f2f5f4;--muted:#435a67}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Inter","Helvetica Neue",Arial,sans-serif}
+header{background:var(--navy);color:white;border-bottom:4px solid var(--yellow)}
+.header-inner,main{width:min(1056px,calc(100% - 48px));margin:auto}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+header b,article small:first-child,summary::before{font-family:"IBM Plex Mono",Menlo,monospace;letter-spacing:.06em}
+header b{display:flex;align-items:center;gap:12px;font-size:15px}
+.terminal-icon{display:grid;place-items:center;background:var(--yellow);width:34px;height:34px;border-radius:4px;color:var(--navy);font:23px/1 Arial,sans-serif}
+header small{color:#d6e1e6;font-size:14px}
+main{padding:32px 0 20px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:215px;padding:clamp(24px,4vw,48px);background:linear-gradient(103deg,#152f43 42%,#25485e);border-radius:4px;color:white}
+.hero-copy{position:relative;z-index:1;max-width:65%}
+h1,h2,h3{line-height:1.12;margin:0}
+h1{font:700 clamp(40px,6vw,71px)/1 "Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif;letter-spacing:-.055em}
+.hero p{margin:14px 0 0;max-width:450px;color:#e2edf0}
+.airfield{position:absolute;inset:0 0 0 65%;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 27px,#ffffff0d 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,#ffffff0d 27px 28px)}
+.runway{position:absolute;left:43%;top:-55%;width:50px;height:210%;transform:rotate(37deg);border-inline:2px solid #accbd18c;background:repeating-linear-gradient(to bottom,#deeff0 0 12px,transparent 12px 24px) center / 2px 100% no-repeat}
+.runway::before{content:"";position:absolute;top:42%;left:-80px;width:76px;height:23px;border:2px solid #aac6ce80;border-right:0;border-radius:24px 0 0 24px}
+.plane{position:absolute;right:18%;top:23%;color:var(--yellow);font:64px/1 Arial,sans-serif;transform:rotate(-51deg)}
+#search,#passenger-report,#entry{background:white;padding:clamp(19px,3vw,32px)}
+#search{border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px}
+label{display:block;font-weight:700;margin:16px 0 7px}form>label:first-child,#staff-auth label{margin-top:0}
+textarea,input,select{display:block;width:100%;min-height:46px;padding:12px 14px;border:1px solid #879ba5;border-radius:4px;background:#fbfcfc;color:var(--ink);font:inherit}
+textarea{min-height:84px;resize:vertical}textarea::placeholder{color:#586c79}
+button{border:1px solid var(--navy);border-radius:4px;background:white;color:var(--navy);padding:11px 18px;min-height:44px;line-height:1.35;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+form button,#saved-actions button{margin:14px 8px 0 0}
+button[type=submit],#search button:first-of-type,#entry button{background:var(--yellow);border-color:var(--yellow);color:#152535}
+button:hover{box-shadow:inset 0 0 0 1px var(--navy)}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #1375ac;outline-offset:3px}
+a{color:#005f83;text-underline-offset:3px}
+#results:not(:empty){margin:30px 0}
+h2{font-size:26px}h3{font-size:22px;margin:8px 0}
+article,details,#report-view{background:white;border:1px solid var(--line);border-radius:4px}
+article{border-left:5px solid var(--yellow);padding:18px 22px;margin:12px 0;overflow-wrap:anywhere}
+article small{color:var(--muted)}article small:first-child{font-size:13px;font-weight:700;color:#173e56}article p{margin:6px 0}
+details{margin-top:22px}summary{padding:17px 22px;cursor:pointer;font-weight:700}details[open] summary{border-bottom:1px solid var(--line)}
+#status:not(:empty),#saved-actions{margin:0 22px 20px}
+#report-view{border-top:6px solid var(--yellow);padding:clamp(20px,4vw,42px);max-width:780px;margin:auto}
+#report-view h1{font-size:clamp(34px,5vw,48px)}#passenger-report{padding:0}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:600px){.header-inner,main{width:calc(100% - 28px)}main{padding-top:18px}.hero{min-height:190px}.hero-copy{max-width:80%}.airfield{left:78%;opacity:.6}.plane{right:3%;font-size:40px}header small{font-size:12px}#search button{width:100%;margin-right:0}}
+</style>
+<header><div class="header-inner"><b><span class="terminal-icon" aria-hidden="true">✈︎</span> TERMINAL 01</b><small>Airport services demo</small></div></header><main><div id="home-view"><div class="hero"><div class="hero-copy"><h1>Lost &amp; Found</h1><p>Describe your item, where you last saw it, and any distinctive details.</p></div><div class="airfield" aria-hidden="true"><span class="runway"></span><span class="plane">✈︎</span></div></div>
+<form id="search"><label for="query">What did you lose?</label><textarea id="query" required maxlength="500" placeholder="I lost my earbud case near Gate 12. It has a flower on it."></textarea><button>Search found items</button></form>
+<section id="results" aria-live="polite"></section>
+<details id="staff"><summary>Staff · Record a found item</summary><form id="entry"><div id="staff-auth" hidden><label for="staff-key">Staff access key</label><input type="password" id="staff-key" autocomplete="off"></div><label for="item">Item type</label><select id="item"></select><label for="place">Location</label><input id="place" maxlength="80" required><label for="note">Description</label><textarea id="note" maxlength="400" required></textarea><button>Save record</button></form>
+<p id="status" role="status"></p>
+<div id="saved-actions" hidden>
+  <button id="new-report" type="button">New report</button>
+  <button id="home" type="button">Home</button>
+</div></details></div>
+<section id="report-view" hidden>
+  <h1>Report a lost item</h1>
+  <p>Enter your contact details so the Lost &amp; Found team can reach you if your item is found.</p>
+  <form id="passenger-report">
+    <label for="lost-description">What did you lose?</label>
+    <textarea id="lost-description" required maxlength="500"></textarea>
+    <label for="last-seen">Where did you last see it? (optional)</label>
+    <input id="last-seen" maxlength="100">
+    <label for="report-phone">Phone number</label>
+    <input id="report-phone" type="tel" autocomplete="tel" maxlength="32" required>
+    <label for="report-email">Email address</label>
+    <input id="report-email" type="email" autocomplete="email" maxlength="254" required>
+    <button id="submit-report" type="submit">Submit report</button>
+  </form>
+  <p id="report-status" role="status"></p>
+  <button type="button" id="report-home">Home</button>
+</section>
+<footer>60 fictional sample records. <span id="storage-mode">Offline demo. Staff records are saved in this browser.</span></footer></main><script src="search.js"></script><script src="ui.js"></script></html>
