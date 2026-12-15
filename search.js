@@ -89,4 +89,4 @@ function retrieve(query,records){
     return [{record,score,summary:"Matching details: "+reasons.join(", ")+"."+caveat}];
   }).sort((a,b)=>b.score-a.score).slice(0,3);
 }
-if(typeof module!=="undefined")module.exports={samples,retrieve};
+if(typeof module!=="undefined")module.exports={samples,retrieve,aliases};
