@@ -74,15 +74,18 @@ const skip=new Set("i a an my your the at it with was is have has near and of on
 function words(s){
   return new Set((s.toLowerCase().replace(/floral|daisy|blossom/g,"flower").replace(/grey/g,"gray").match(/[a-z]+/g)||[]).filter(w=>!skip.has(w)));
 }
+function gateNumber(text){
+  return text.match(/\bgate\s*(\d+)\b/i)?.[1];
+}
 function retrieve(query,records){
   const kinds=Object.keys(aliases).filter(k=>aliases[k].test(query));
   const terms=words(query);
-  const gate=query.match(/\bgate\s*(\d+)\b/i);
+  const gate=gateNumber(query);
   return records.flatMap(record=>{
     const type=kinds.includes(record.item);
     if(!type)return [];
     const details=[...words(record.note)].filter(w=>terms.has(w));
-    const location=gate ? record.place.toLowerCase()==="gate "+gate[1] : query.toLowerCase().includes(record.place.toLowerCase());
+    const location=gate ? gateNumber(record.place)===gate : query.toLowerCase().includes(record.place.toLowerCase());
     const score=(type?5:0)+details.length*2+(location?4:0);
     const reasons=[...(type?[record.item]:[]),...(location?[record.place]:[]),...details];
     const caveat=gate && !location ? " The recorded location differs from your gate." : "";
